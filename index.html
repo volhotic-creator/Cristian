@@ -3,849 +3,1234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANEL CRISTIAN — JUST PUBLISH IT</title>
+<title>CRISTIAN — JUST PUBLISH IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --black: #0a0a0a;
-    --white: #ffffff;
-    --red: #e5202e;
-    --red-dark: #b81820;
-    --gray: #1a1a1a;
-    --gray-mid: #2a2a2a;
-    --gray-light: #3a3a3a;
-    --gray-text: #888;
-    --green: #00c853;
-    --yellow: #ffd600;
-  }
+/* ════════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════════ */
+:root {
+  --black:      #080808;
+  --surface:    #111111;
+  --surface2:   #191919;
+  --border:     #242424;
+  --border2:    #303030;
+  --white:      #f5f5f5;
+  --white-dim:  #aaaaaa;
+  --red:        #e5202e;
+  --red-dark:   #b01820;
+  --green:      #00d26a;
+  --yellow:     #ffd60a;
+  --blue:       #3d8eff;
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ════════════════════════════════════════════
+   RESET
+════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input  { font-family: inherit; }
+pre    { white-space: pre-wrap; word-break: break-word; }
 
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* ════════════════════════════════════════════
+   SCROLLBAR
+════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
 
-  /* ── TOP BAR ── */
-  .topbar {
-    background: var(--red);
-    padding: 8px 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .swoosh {
-    font-size: 28px;
-    color: var(--white);
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 2px;
-  }
-  .topbar-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 3px;
-    flex: 1;
-  }
-  .topbar-stats {
-    display: flex;
-    gap: 20px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-  }
-  .topbar-stat { text-align: center; }
-  .topbar-stat span { display: block; font-size: 20px; font-family: 'Bebas Neue', sans-serif; }
+/* ════════════════════════════════════════════
+   VIEW SYSTEM
+════════════════════════════════════════════ */
+.view { display: none; }
+.view.active { display: block; }
 
-  /* ── HERO ── */
-  .hero {
-    padding: 28px 24px 20px;
-    border-bottom: 1px solid var(--gray-mid);
-    display: flex;
-    align-items: flex-end;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .hero-left { flex: 1; min-width: 260px; }
-  .hero-tagline {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 0.9;
-    letter-spacing: 2px;
-    color: var(--white);
-  }
-  .hero-tagline .accent { color: var(--red); }
-  .hero-sub {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: var(--gray-text);
-    margin-top: 10px;
-    text-transform: uppercase;
-  }
-  .step-guide {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .step {
-    background: var(--gray);
-    border: 1px solid var(--gray-light);
-    border-radius: 6px;
-    padding: 10px 14px;
-    text-align: center;
-    min-width: 90px;
-  }
-  .step-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    color: var(--red);
-    line-height: 1;
-  }
-  .step-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--gray-text);
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-  .step-arrow {
-    display: flex;
-    align-items: center;
-    color: var(--gray-light);
-    font-size: 18px;
-    padding-top: 4px;
-  }
+/* ════════════════════════════════════════════
+   ██████  DASHBOARD VIEW
+════════════════════════════════════════════ */
 
-  /* ── FILTERS ── */
-  .filters {
-    padding: 14px 24px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    border-bottom: 1px solid var(--gray-mid);
-    flex-wrap: wrap;
-  }
-  .filter-label {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 16px;
-    letter-spacing: 2px;
-    color: var(--gray-text);
-    margin-right: 4px;
-  }
-  .filter-btn {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 8px 18px;
-    border-radius: 4px;
-    border: 2px solid var(--gray-light);
-    background: transparent;
-    color: var(--gray-text);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .filter-btn:hover { border-color: var(--white); color: var(--white); }
-  .filter-btn.active { background: var(--white); color: var(--black); border-color: var(--white); }
-  .filter-btn.active-red { background: var(--red); color: var(--white); border-color: var(--red); }
-  .search-box {
-    flex: 1;
-    min-width: 180px;
-    max-width: 300px;
-    padding: 8px 14px;
-    background: var(--gray);
-    border: 2px solid var(--gray-light);
-    border-radius: 4px;
-    color: var(--white);
-    font-family: 'Barlow', sans-serif;
-    font-size: 14px;
-    margin-left: auto;
-  }
-  .search-box:focus { outline: none; border-color: var(--red); }
-  .search-box::placeholder { color: var(--gray-text); }
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 28px;
+  height: 56px;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: var(--white);
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo .dot { color: var(--red); }
+.nav-pill {
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  text-transform: uppercase;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.nav-right span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--white-dim);
+}
+.nav-right strong { color: var(--white); font-size: 16px; font-family: 'Bebas Neue', sans-serif; margin-right: 2px; }
 
-  /* ── MAIN LAYOUT ── */
-  .main {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    height: calc(100vh - 200px);
-  }
+/* ── HERO SECTION ── */
+.dash-hero {
+  padding: 48px 28px 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  border-bottom: 1px solid var(--border);
+}
+.dash-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 96px);
+  line-height: 0.88;
+  letter-spacing: 1px;
+}
+.dash-headline .line-red { color: var(--red); }
+.dash-headline .line-dim { color: var(--border2); }
+.dash-sub {
+  margin-top: 16px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+.dash-progress-wrap { min-width: 220px; }
+.dash-progress-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-bottom: 8px;
+  display: flex; justify-content: space-between;
+}
+.dash-progress-label span { color: var(--white); }
+.dash-progress-track {
+  height: 6px;
+  background: var(--border2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.dash-progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}
+.dash-progress-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  color: var(--white);
+  line-height: 1;
+  margin-top: 10px;
+  text-align: right;
+}
+.dash-progress-num small {
+  font-size: 18px;
+  color: var(--white-dim);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
 
-  /* ── PRODUCT LIST ── */
-  .list-panel {
-    border-right: 1px solid var(--gray-mid);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gray-light) transparent;
-  }
-  .product-card {
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--gray-mid);
-    cursor: pointer;
-    transition: background 0.1s;
-    position: relative;
-  }
-  .product-card:hover { background: var(--gray); }
-  .product-card.active { background: var(--gray-mid); border-left: 3px solid var(--red); }
-  .product-card.published { opacity: 0.45; }
-  .card-cat {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 3px;
-  }
-  .card-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--white);
-  }
-  .card-meta {
-    display: flex;
-    gap: 10px;
-    margin-top: 6px;
-    align-items: center;
-  }
-  .card-oem {
-    font-family: 'Barlow', sans-serif;
-    font-size: 11px;
-    color: var(--gray-text);
-    background: var(--gray-mid);
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-weight: 600;
-  }
-  .card-stock {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 16px;
-    margin-left: auto;
-  }
-  .card-stock.high { color: var(--green); }
-  .card-stock.mid { color: var(--yellow); }
-  .card-stock.low { color: var(--red); }
-  .card-pub-badge {
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    background: var(--green);
-    color: var(--black);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    padding: 2px 6px;
-    border-radius: 3px;
-    display: none;
-  }
-  .published .card-pub-badge { display: block; }
+/* ── STAT CARDS ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.stat-card {
+  padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card:last-child { border-right: none; }
+.stat-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(229,32,46,0.04));
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--white);
+}
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 4px;
+}
+.stat-accent { color: var(--red); }
+.stat-green  { color: var(--green); }
+.stat-yellow { color: var(--yellow); }
 
-  /* ── DETAIL PANEL ── */
-  .detail-panel {
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gray-light) transparent;
-    padding: 24px;
-  }
-  .empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    gap: 16px;
-    color: var(--gray-text);
-  }
-  .empty-state .big-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 120px;
-    line-height: 1;
-    color: var(--gray-mid);
-  }
-  .empty-state p {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 18px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
+/* ── FILTERS + SEARCH ── */
+.toolbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.tab-group { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 3px; }
+.tab {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  color: var(--white-dim);
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--white); }
+.tab.on { background: var(--white); color: var(--black); }
+.tab.on-red { background: var(--red); color: var(--white); }
+.sort-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-left: 8px;
+}
+.sort-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.search-wrap {
+  margin-left: auto;
+  position: relative;
+}
+.search-wrap svg {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--white-dim); pointer-events: none;
+}
+.search-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--white);
+  font-size: 13px;
+  padding: 7px 12px 7px 34px;
+  width: 240px;
+  transition: border-color 0.15s;
+}
+.search-input:focus { outline: none; border-color: var(--red); }
+.search-input::placeholder { color: var(--white-dim); }
 
-  /* Detail content */
-  .detail-header {
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--gray-mid);
-  }
-  .detail-cat {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 6px;
-  }
-  .detail-title-text {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(22px, 3vw, 34px);
-    letter-spacing: 1px;
-    line-height: 1.1;
-  }
-  .detail-oem-badge {
-    display: inline-block;
-    margin-top: 10px;
-    background: var(--gray);
-    border: 1px solid var(--gray-light);
-    padding: 4px 12px;
-    border-radius: 4px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 14px;
-    letter-spacing: 2px;
-  }
-  .detail-stock {
-    display: inline-block;
-    margin-top: 10px;
-    margin-left: 10px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-  }
+/* ── PRODUCT GRID ── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+.pcard {
+  background: var(--black);
+  padding: 20px;
+  cursor: pointer;
+  transition: background 0.12s;
+  position: relative;
+  overflow: hidden;
+}
+.pcard:hover { background: var(--surface); }
+.pcard:hover .pcard-cta { opacity: 1; transform: translateX(0); }
+.pcard.is-pub { opacity: 0.38; }
+.pcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.pcard-cat {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+.cat-bomba  { color: var(--blue); }
+.cat-pastilla { color: var(--yellow); }
+.pcard-pub-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: var(--green);
+  color: var(--black);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.pcard-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.pcard-bottom { display: flex; align-items: center; gap: 8px; }
+.pcard-oem {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--white-dim);
+  background: var(--surface2);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.pcard-stock {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  margin-left: auto;
+}
+.s-hi  { color: var(--green);  }
+.s-mid { color: var(--yellow); }
+.s-lo  { color: var(--red);    }
+.pcard-cta {
+  position: absolute; inset: 0;
+  background: rgba(229,32,46,0.92);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.18s;
+  pointer-events: none;
+}
 
-  /* Copy blocks */
-  .copy-section {
-    margin-bottom: 20px;
-  }
-  .copy-section-label {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 14px;
-    letter-spacing: 3px;
-    color: var(--gray-text);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .copy-section-label .step-indicator {
-    background: var(--red);
-    color: var(--white);
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 20px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-  .copy-block {
-    background: var(--gray);
-    border: 1px solid var(--gray-light);
-    border-radius: 6px;
-    padding: 14px 16px;
-    position: relative;
-  }
-  .copy-block pre, .copy-block p {
-    font-family: 'Barlow', sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-break: break-word;
-    color: #e0e0e0;
-  }
-  .copy-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: var(--red);
-    color: var(--white);
-    border: none;
-    border-radius: 4px;
-    padding: 6px 14px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 14px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.15s;
-    z-index: 1;
-  }
-  .copy-btn:hover { background: var(--red-dark); transform: scale(1.05); }
-  .copy-btn.copied { background: var(--green); color: var(--black); }
-  .char-count {
-    margin-top: 6px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--gray-text);
-  }
-  .char-count .ok { color: var(--green); }
-  .char-count .warn { color: var(--yellow); }
+/* ════════════════════════════════════════════
+   ██████  PUBLISH VIEW
+════════════════════════════════════════════ */
+#publishView {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+}
+#publishView.active { display: flex; }
 
-  /* Photo section */
-  .photo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .photo-item {
-    background: var(--gray);
-    border: 2px solid var(--gray-light);
-    border-radius: 6px;
-    overflow: hidden;
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: border-color 0.15s;
-    position: relative;
-  }
-  .photo-item:hover { border-color: var(--red); }
-  .photo-item img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
-  .photo-item.selected { border-color: var(--green); }
-  .photo-select-check {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    background: var(--green);
-    color: var(--black);
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: bold;
-  }
-  .photo-item.selected .photo-select-check { display: flex; }
-  .no-photo {
-    color: var(--gray-text);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-align: center;
-    padding: 20px;
-    background: var(--gray);
-    border: 1px dashed var(--gray-light);
-    border-radius: 6px;
-  }
+/* ── PUB TOPBAR ── */
+.pub-topbar {
+  display: flex; align-items: center; gap: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: 54px;
+  position: sticky; top: 0; z-index: 50;
+}
+.pub-back {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 20px;
+  height: 100%;
+  border-right: 1px solid var(--border);
+  color: var(--white-dim);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.pub-back:hover { color: var(--white); }
+.pub-topbar-center {
+  flex: 1;
+  padding: 0 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.pub-step-track {
+  display: flex; gap: 6px; align-items: center;
+}
+.pub-step {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--border2);
+  transition: color 0.2s;
+}
+.pub-step.done { color: var(--green); }
+.pub-step.active { color: var(--white); }
+.pub-step .num {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--border2);
+  color: var(--black);
+  transition: background 0.2s;
+}
+.pub-step.active .num { background: var(--red); color: var(--white); }
+.pub-step.done .num  { background: var(--green); }
+.pub-sep { color: var(--border2); font-size: 12px; }
+.pub-topbar-right {
+  display: flex; align-items: center; gap: 0;
+  border-left: 1px solid var(--border);
+  height: 100%;
+}
+.pub-nav-btn {
+  height: 100%;
+  padding: 0 18px;
+  color: var(--white-dim);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+  border-right: 1px solid var(--border);
+  transition: all 0.15s;
+}
+.pub-nav-btn:hover { background: var(--surface2); color: var(--white); }
+.pub-counter {
+  padding: 0 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  color: var(--white-dim);
+  border-right: 1px solid var(--border);
+}
+.pub-counter strong { color: var(--white); }
 
-  /* Action bar */
-  .action-bar {
-    display: flex;
-    gap: 12px;
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid var(--gray-mid);
-    flex-wrap: wrap;
-  }
-  .action-btn {
-    flex: 1;
-    min-width: 140px;
-    padding: 14px 20px;
-    border: none;
-    border-radius: 6px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .action-btn:hover { transform: translateY(-2px); }
-  .btn-done { background: var(--green); color: var(--black); }
-  .btn-skip { background: var(--gray-light); color: var(--gray-text); }
-  .btn-copy-all { background: var(--red); color: var(--white); }
+/* ── PUB BODY ── */
+.pub-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  overflow: hidden;
+  height: calc(100vh - 54px);
+}
 
-  /* Char limit indicator */
-  .ml-limit {
-    height: 4px;
-    background: var(--gray-light);
-    border-radius: 2px;
-    margin-top: 6px;
-    overflow: hidden;
-  }
-  .ml-limit-bar {
-    height: 100%;
-    background: var(--green);
-    border-radius: 2px;
-    transition: width 0.3s;
-  }
+/* ── LEFT: FIELDS ── */
+.pub-fields {
+  overflow-y: auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pub-product-header { margin-bottom: 8px; }
+.pub-cat-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.pub-cat-badge::before { content: ''; display: block; width: 20px; height: 2px; background: var(--red); }
+.pub-product-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.pub-oem-row {
+  display: flex; align-items: center; gap: 12px; margin-top: 10px;
+}
+.pub-oem-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+.pub-stock-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+}
 
-  /* Scrollbars */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 3px; }
+/* ── FIELD BLOCK ── */
+.field-block { display: flex; flex-direction: column; gap: 0; }
+.field-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.field-step {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.field-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+.field-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 16px 120px 16px 16px;
+  position: relative;
+  transition: border-color 0.15s;
+}
+.field-box:hover { border-color: var(--border2); }
+.field-box.flash { border-color: var(--green); }
+.field-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #ddd;
+  font-family: 'Barlow', sans-serif;
+}
+.field-text.mono {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+.copy-btn {
+  position: absolute;
+  top: 50%; right: 14px;
+  transform: translateY(-50%);
+  background: var(--red);
+  color: var(--white);
+  border-radius: 5px;
+  padding: 9px 18px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: var(--red-dark); }
+.copy-btn.ok { background: var(--green); color: var(--black); }
+.field-meta {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.char-bar { flex: 1; height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.char-fill { height: 100%; border-radius: 99px; transition: width 0.4s; }
 
-  /* Notification toast */
-  .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--green);
-    color: var(--black);
-    padding: 12px 28px;
-    border-radius: 6px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    letter-spacing: 2px;
-    z-index: 9999;
-    transition: transform 0.3s;
-    pointer-events: none;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); }
+/* ── COMPAT NOTE ── */
+.compat-box {
+  background: var(--surface);
+  border: 1px dashed var(--border2);
+  border-radius: 6px;
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--white-dim);
+}
+.compat-box strong { color: var(--white); }
+.compat-box .highlight {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--yellow);
+  margin: 0 2px;
+}
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .main { grid-template-columns: 1fr; height: auto; }
-    .list-panel { max-height: 40vh; }
-  }
+/* ── RIGHT: PHOTO PANEL ── */
+.pub-photos {
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.photos-top {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.photos-top-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+.photos-sel-count {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: var(--green);
+}
+.photos-grid {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+.photo-thumb {
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.photo-thumb:hover { border-color: var(--white-dim); }
+.photo-thumb.sel   { border-color: var(--green); }
+.photo-thumb img   { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.photo-check {
+  position: absolute; top: 5px; right: 5px;
+  width: 20px; height: 20px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--black);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.photo-thumb.sel .photo-check { opacity: 1; }
+.no-photos-msg {
+  grid-column: 1 / -1;
+  padding: 30px 10px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--white-dim);
+  line-height: 1.8;
+}
+.no-photos-msg .cmd {
+  display: block;
+  margin-top: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  color: var(--yellow);
+  text-align: left;
+}
+
+/* ── BOTTOM ACTION BAR ── */
+.pub-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.pub-actions .action {
+  padding: 18px 24px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 3px;
+  border: none;
+  transition: all 0.15s;
+  color: var(--white);
+}
+.pub-actions .action:hover { filter: brightness(1.15); }
+.pub-actions .act-done  { background: var(--red); border-right: 1px solid var(--red-dark); }
+.pub-actions .act-skip  { background: var(--surface2); color: var(--white-dim); }
+.pub-actions .act-done:hover { background: var(--red-dark); }
+.pub-actions .act-skip:hover { background: var(--border); color: var(--white); }
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(70px);
+  background: var(--green);
+  color: var(--black);
+  padding: 11px 28px;
+  border-radius: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  pointer-events: none;
+  z-index: 999;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ════════════════════════════════════════════
+   EMPTY / LOADING
+════════════════════════════════════════════ */
+.empty-grid {
+  grid-column: 1 / -1;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .pub-body { grid-template-columns: 1fr; }
+  .pub-photos { border-left: none; border-top: 1px solid var(--border); max-height: 340px; }
+  .stat-row { grid-template-columns: repeat(3, 1fr); }
+  .dash-hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .product-grid { grid-template-columns: 1fr; }
+  .pub-step span { display: none; }
+}
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="swoosh">✦</div>
-  <div class="topbar-title">PANEL CRISTIAN</div>
-  <div class="topbar-stats">
-    <div class="topbar-stat"><span id="stat-total">—</span>TOTAL</div>
-    <div class="topbar-stat"><span id="stat-pub">0</span>PUBLICADOS</div>
-    <div class="topbar-stat"><span id="stat-rest">—</span>QUEDAN</div>
-  </div>
-</div>
+<!-- ══════════════════════════════════════
+     DASHBOARD VIEW
+══════════════════════════════════════ -->
+<div id="dashView" class="view active">
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-left">
-    <div class="hero-tagline">JUST<br><span class="accent">PUBLISH</span><br>IT.</div>
-    <div class="hero-sub">Panel de publicación MercadoLibre · Volhotic</div>
-  </div>
-  <div class="step-guide">
-    <div class="step"><div class="step-num">1</div><div class="step-label">Elegí el<br>producto</div></div>
-    <div class="step-arrow">›</div>
-    <div class="step"><div class="step-num">2</div><div class="step-label">Copiá el<br>título</div></div>
-    <div class="step-arrow">›</div>
-    <div class="step"><div class="step-num">3</div><div class="step-label">Copiá la<br>descripción</div></div>
-    <div class="step-arrow">›</div>
-    <div class="step"><div class="step-num">4</div><div class="step-label">Elegí<br>la foto</div></div>
-    <div class="step-arrow">›</div>
-    <div class="step"><div class="step-num">5</div><div class="step-label">Publicá<br>en ML</div></div>
-  </div>
-</div>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      CRISTIAN<span class="dot">.</span>
+      <span class="nav-pill">VOLHOTIC</span>
+    </div>
+    <div class="nav-right">
+      <span><strong id="nav-pub">0</strong> publicados</span>
+      <span><strong id="nav-pend">—</strong> pendientes</span>
+    </div>
+  </nav>
 
-<!-- FILTERS -->
-<div class="filters">
-  <span class="filter-label">FILTRAR:</span>
-  <button class="filter-btn active" onclick="setFilter('todos')">Todos</button>
-  <button class="filter-btn" onclick="setFilter('Bomba de Agua')">💧 Bombas de Agua</button>
-  <button class="filter-btn" onclick="setFilter('Pastillas de Freno')">🛞 Pastillas de Freno</button>
-  <button class="filter-btn" onclick="setFilter('pendientes')">⏳ Sin publicar</button>
-  <button class="filter-btn active-red" onclick="setFilter('publicados')">✅ Publicados</button>
-  <input type="text" class="search-box" id="searchInput" placeholder="🔍 Buscar por código o modelo..." oninput="applyFilters()">
-</div>
-
-<!-- MAIN -->
-<div class="main">
-  <!-- PRODUCT LIST -->
-  <div class="list-panel" id="listPanel"></div>
-
-  <!-- DETAIL -->
-  <div class="detail-panel" id="detailPanel">
-    <div class="empty-state">
-      <div class="big-num">←</div>
-      <p>Elegí un producto para empezar</p>
+  <!-- HERO -->
+  <div class="dash-hero">
+    <div>
+      <div class="dash-headline">
+        JUST<br>
+        <span class="line-red">PUBLISH</span><br>
+        IT.
+      </div>
+      <div class="dash-sub">Panel de publicación · MercadoLibre · Cuenta Volhotic</div>
+    </div>
+    <div class="dash-progress-wrap">
+      <div class="dash-progress-label">
+        PROGRESO TOTAL <span id="prog-pct">0%</span>
+      </div>
+      <div class="dash-progress-track">
+        <div class="dash-progress-fill" id="prog-bar" style="width:0%"></div>
+      </div>
+      <div class="dash-progress-num" id="prog-label">0 <small>/ — publicados</small></div>
     </div>
   </div>
-</div>
+
+  <!-- STAT CARDS -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num" id="s-total">—</div>
+      <div class="stat-label">Total productos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num stat-green" id="s-pub">0</div>
+      <div class="stat-label">Publicados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num stat-accent" id="s-pend">—</div>
+      <div class="stat-label">Sin publicar</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="s-bombas">—</div>
+      <div class="stat-label">💧 Bombas de Agua</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="s-past">—</div>
+      <div class="stat-label">🛞 Pastillas de Freno</div>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="tab-group">
+      <button class="tab on" onclick="setTab(this,'todos')">Todos</button>
+      <button class="tab" onclick="setTab(this,'Bomba de Agua')">💧 Bombas</button>
+      <button class="tab" onclick="setTab(this,'Pastillas de Freno')">🛞 Pastillas</button>
+    </div>
+    <div class="tab-group" style="margin-left:4px">
+      <button class="tab" onclick="setTab(this,'pendientes')">Sin publicar</button>
+      <button class="tab" onclick="setTab(this,'publicados')">✅ Publicados</button>
+    </div>
+    <span class="sort-label">ORDENAR:</span>
+    <select class="sort-select" onchange="applyFilters()">
+      <option value="stock-desc">Mayor stock</option>
+      <option value="stock-asc">Menor stock</option>
+      <option value="alpha">A → Z</option>
+    </select>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Buscar código, modelo..." oninput="applyFilters()">
+    </div>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <div class="product-grid" id="productGrid"></div>
+
+</div><!-- /dashView -->
+
+
+<!-- ══════════════════════════════════════
+     PUBLISH VIEW
+══════════════════════════════════════ -->
+<div id="publishView" class="view">
+
+  <!-- TOP BAR -->
+  <div class="pub-topbar">
+    <button class="pub-back" onclick="goBack()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      VOLVER
+    </button>
+    <div class="pub-topbar-center">
+      <div class="pub-step-track">
+        <div class="pub-step active" id="ps1"><span class="num">1</span><span>TÍTULO</span></div>
+        <span class="pub-sep">›</span>
+        <div class="pub-step" id="ps2"><span class="num">2</span><span>DESCRIPCIÓN</span></div>
+        <span class="pub-sep">›</span>
+        <div class="pub-step" id="ps3"><span class="num">3</span><span>FICHA</span></div>
+        <span class="pub-sep">›</span>
+        <div class="pub-step" id="ps4"><span class="num">4</span><span>CÓDIGO</span></div>
+        <span class="pub-sep">›</span>
+        <div class="pub-step" id="ps5"><span class="num">5</span><span>FOTOS</span></div>
+        <span class="pub-sep">›</span>
+        <div class="pub-step" id="ps6"><span class="num">6</span><span>COMPAT.</span></div>
+      </div>
+    </div>
+    <div class="pub-topbar-right">
+      <div class="pub-counter"><strong id="pub-idx">1</strong> / <span id="pub-of">—</span></div>
+      <button class="pub-nav-btn" onclick="prevProduct()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        ANTERIOR
+      </button>
+      <button class="pub-nav-btn" onclick="nextProduct()">
+        SIGUIENTE
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="pub-body">
+
+    <!-- LEFT: FIELDS -->
+    <div class="pub-fields" id="pubFields">
+      <!-- rendered by JS -->
+    </div>
+
+    <!-- RIGHT: PHOTOS -->
+    <div class="pub-photos">
+      <div class="photos-top">
+        <span class="photos-top-label">PASO 5 · FOTOS RIDEX</span>
+        <span class="photos-sel-count" id="selCount">0 seleccionadas</span>
+      </div>
+      <div class="photos-grid" id="photosGrid"></div>
+      <div class="pub-actions">
+        <button class="action act-done" onclick="markDone()">✓ PUBLICADO</button>
+        <button class="action act-skip" onclick="nextProduct()">SIGUIENTE →</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /publishView -->
 
 <!-- TOAST -->
 <div class="toast" id="toast">¡COPIADO!</div>
 
-<script>
-let products = [];
-let filtered = [];
-let currentFilter = 'todos';
-let currentId = null;
 
-// ── LOAD DATA ──
-async function loadProducts() {
+<script>
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let all = [];        // all products
+let list = [];       // filtered list
+let curFilter = 'todos';
+let curSort = 'stock-desc';
+let curId = null;
+let copiedSteps = new Set();
+
+/* ══════════════════════════════════════
+   BOOT
+══════════════════════════════════════ */
+(async () => {
   try {
     const r = await fetch('data/productos.json');
-    products = await r.json();
-    // Restore published state from localStorage
-    const saved = JSON.parse(localStorage.getItem('cristian_published') || '{}');
-    products.forEach(p => { if (saved[p.id]) p.publicado = true; });
+    all = await r.json();
+    const saved = JSON.parse(localStorage.getItem('pub_state') || '{}');
+    all.forEach(p => { if (saved[p.id]) p.publicado = true; });
     applyFilters();
     updateStats();
-  } catch(e) {
-    document.getElementById('listPanel').innerHTML = `
-      <div style="padding:20px;color:#e5202e;font-family:Barlow Condensed,sans-serif;letter-spacing:2px">
-        ⚠ ERROR AL CARGAR DATOS<br>
-        <small style="color:#888">Abrí este archivo desde un servidor local.<br>
-        Ejecutá: python3 -m http.server 8080<br>
-        Luego abrí: http://localhost:8080</small>
+  } catch (e) {
+    document.getElementById('productGrid').innerHTML = `
+      <div class="empty-grid">
+        ⚠ Error al cargar datos.<br><br>
+        <small>Ejecutá: <code>python3 -m http.server 8080</code><br>
+        Luego abrí: <strong>http://localhost:8080</strong></small>
       </div>`;
   }
-}
+})();
 
-function savePublished() {
-  const saved = {};
-  products.forEach(p => { if (p.publicado) saved[p.id] = true; });
-  localStorage.setItem('cristian_published', JSON.stringify(saved));
-}
-
+/* ══════════════════════════════════════
+   STATS
+══════════════════════════════════════ */
 function updateStats() {
-  const pub = products.filter(p => p.publicado).length;
-  document.getElementById('stat-total').textContent = products.length;
-  document.getElementById('stat-pub').textContent = pub;
-  document.getElementById('stat-rest').textContent = products.length - pub;
+  const pub  = all.filter(p => p.publicado).length;
+  const pend = all.length - pub;
+  const pct  = all.length ? Math.round((pub / all.length) * 100) : 0;
+
+  document.getElementById('s-total').textContent  = all.length;
+  document.getElementById('s-pub').textContent    = pub;
+  document.getElementById('s-pend').textContent   = pend;
+  document.getElementById('s-bombas').textContent = all.filter(p => p.categoria === 'Bomba de Agua').length;
+  document.getElementById('s-past').textContent   = all.filter(p => p.categoria === 'Pastillas de Freno').length;
+  document.getElementById('nav-pub').textContent  = pub;
+  document.getElementById('nav-pend').textContent = pend;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-label').innerHTML = `${pub} <small>/ ${all.length} publicados</small>`;
 }
 
-// ── FILTERS ──
-function setFilter(f) {
-  currentFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => {
-    b.classList.remove('active', 'active-red');
-  });
-  event.target.classList.add(f === 'publicados' ? 'active-red' : 'active');
+/* ══════════════════════════════════════
+   FILTERS
+══════════════════════════════════════ */
+function setTab(el, filter) {
+  curFilter = filter;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on','on-red'));
+  el.classList.add(filter === 'publicados' ? 'on-red' : 'on');
   applyFilters();
 }
 
 function applyFilters() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  filtered = products.filter(p => {
-    const matchSearch = !q || p.titulo.toLowerCase().includes(q) || p.oem.toLowerCase().includes(q) || p.descripcion_corta.toLowerCase().includes(q);
-    const matchCat = currentFilter === 'todos' ? true
-      : currentFilter === 'pendientes' ? !p.publicado
-      : currentFilter === 'publicados' ? p.publicado
-      : p.categoria === currentFilter;
-    return matchSearch && matchCat;
+  const q    = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.querySelector('.sort-select').value;
+  curSort    = sort;
+
+  list = all.filter(p => {
+    const mq = !q || p.titulo.toLowerCase().includes(q) || p.oem.toLowerCase().includes(q);
+    const mf = curFilter === 'todos'       ? true
+             : curFilter === 'pendientes'  ? !p.publicado
+             : curFilter === 'publicados'  ? p.publicado
+             : p.categoria === curFilter;
+    return mq && mf;
   });
-  renderList();
+
+  list.sort((a, b) =>
+    sort === 'stock-desc' ? b.stock - a.stock :
+    sort === 'stock-asc'  ? a.stock - b.stock :
+    a.titulo.localeCompare(b.titulo)
+  );
+
+  renderGrid();
 }
 
-// ── RENDER LIST ──
-function renderList() {
-  const panel = document.getElementById('listPanel');
-  if (!filtered.length) {
-    panel.innerHTML = `<div style="padding:24px;text-align:center;color:var(--gray-text);font-family:Barlow Condensed,sans-serif;letter-spacing:1px">Sin resultados</div>`;
+/* ══════════════════════════════════════
+   GRID
+══════════════════════════════════════ */
+function renderGrid() {
+  const grid = document.getElementById('productGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-grid">Sin resultados para este filtro</div>';
     return;
   }
-
-  panel.innerHTML = filtered.map(p => {
-    const stockClass = p.stock >= 100 ? 'high' : p.stock >= 20 ? 'mid' : 'low';
-    const activeClass = p.id === currentId ? 'active' : '';
-    const pubClass = p.publicado ? 'published' : '';
+  grid.innerHTML = list.map(p => {
+    const isCat  = p.categoria === 'Bomba de Agua' ? 'cat-bomba' : 'cat-pastilla';
+    const catLbl = p.categoria === 'Bomba de Agua' ? '💧 Bomba de Agua' : '🛞 Pastilla de Freno';
+    const sc     = p.stock >= 100 ? 's-hi' : p.stock >= 20 ? 's-mid' : 's-lo';
+    const short  = p.descripcion_corta.length > 68 ? p.descripcion_corta.slice(0,68)+'…' : p.descripcion_corta;
     return `
-    <div class="product-card ${activeClass} ${pubClass}" onclick="selectProduct(${p.id})">
-      <div class="card-pub-badge">✓ PUBLICADO</div>
-      <div class="card-cat">${p.categoria}</div>
-      <div class="card-title">${shortenTitle(p.titulo)}</div>
-      <div class="card-meta">
-        <span class="card-oem">${p.oem}</span>
-        <span class="card-stock ${stockClass}" title="Stock">${p.stock}u</span>
+    <div class="pcard ${p.publicado ? 'is-pub' : ''}" onclick="openPublish(${p.id})">
+      <div class="pcard-top">
+        <span class="pcard-cat ${isCat}">${catLbl}</span>
+        ${p.publicado ? '<span class="pcard-pub-tag">PUBLICADO</span>' : ''}
       </div>
+      <div class="pcard-title">${short}</div>
+      <div class="pcard-bottom">
+        <span class="pcard-oem">${p.oem}</span>
+        <span class="pcard-stock ${sc}">${p.stock}u</span>
+      </div>
+      <div class="pcard-cta">→ PUBLICAR</div>
     </div>`;
   }).join('');
 }
 
-function shortenTitle(t) {
-  const short = t.replace(' - Cod. ' + t.split(' - Cod. ')[1], '');
-  return short.length > 60 ? short.substring(0, 60) + '…' : short;
+/* ══════════════════════════════════════
+   PUBLISH VIEW
+══════════════════════════════════════ */
+function openPublish(id) {
+  curId = id;
+  copiedSteps.clear();
+  showView('publishView');
+  renderPublish();
+  window.scrollTo(0, 0);
 }
 
-// ── SELECT PRODUCT ──
-function selectProduct(id) {
-  currentId = id;
-  const p = products.find(x => x.id === id);
+function goBack() {
+  showView('dashView');
+}
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderPublish() {
+  const p = all.find(x => x.id === curId);
   if (!p) return;
 
-  // Update active in list
-  document.querySelectorAll('.product-card').forEach(el => el.classList.remove('active'));
-  const cards = document.querySelectorAll('.product-card');
-  const idx = filtered.findIndex(x => x.id === id);
-  if (cards[idx]) cards[idx].classList.add('active');
+  const idx = list.indexOf(p);
+  document.getElementById('pub-idx').textContent = idx + 1;
+  document.getElementById('pub-of').textContent  = list.length;
 
-  renderDetail(p);
-}
+  // Reset step indicators
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById('ps' + i);
+    el.classList.remove('active','done');
+  }
+  document.getElementById('ps1').classList.add('active');
 
-// ── RENDER DETAIL ──
-function renderDetail(p) {
-  const mlLimit = 60;
-  const tLen = p.titulo.length;
-  const tPct = Math.min(100, (tLen / mlLimit) * 100);
-  const tColor = tLen <= mlLimit ? '#00c853' : '#e5202e';
+  // Fields
+  const ml = 60;
+  const tl = p.titulo.length;
+  const tp = Math.min(100, (tl / ml) * 100);
+  const tc = tl <= ml ? '#00d26a' : '#e5202e';
 
-  const hasImages = p.imagenes_ridex && p.imagenes_ridex.length > 0;
-  const imagesHtml = hasImages
-    ? p.imagenes_ridex.map((src, i) => `
-        <div class="photo-item" id="photo-${i}" onclick="togglePhoto(${i})">
-          <img src="${src}" alt="Foto ${i+1}" onerror="this.parentElement.style.display='none'">
-          <div class="photo-select-check">✓</div>
-        </div>`).join('')
-    : `<div class="no-photo">
-        📷 Sin fotos cargadas todavía.<br><br>
-        Ejecutá el scraper para descargar<br>imágenes de Ridex desde autodoc.es
-       </div>`;
+  document.getElementById('pubFields').innerHTML = `
+    <!-- HEADER -->
+    <div class="pub-product-header">
+      <div class="pub-cat-badge">${p.categoria}</div>
+      <div class="pub-product-name">${p.descripcion_corta}</div>
+      <div class="pub-oem-row">
+        <span class="pub-oem-val">${p.oem}</span>
+        <span class="pub-stock-val ${p.stock >= 100 ? 's-hi' : p.stock >= 20 ? 's-mid' : 's-lo'}">${p.stock} UNIDADES</span>
+      </div>
+    </div>
 
-  document.getElementById('detailPanel').innerHTML = `
-  <div class="detail-header">
-    <div class="detail-cat">● ${p.categoria}</div>
-    <div class="detail-title-text">${p.descripcion_corta}</div>
-    <span class="detail-oem-badge">OEM: ${p.oem}</span>
-    <span class="detail-stock ${p.stock >= 100 ? 'high' : p.stock >= 20 ? 'mid' : 'low'}" style="font-family:Bebas Neue;font-size:20px;margin-left:12px">${p.stock} UNIDADES</span>
-  </div>
+    <!-- PASO 1: TÍTULO -->
+    <div class="field-block">
+      <div class="field-header">
+        <div class="field-step">1</div>
+        <div class="field-label">TÍTULO MERCADOLIBRE</div>
+      </div>
+      <div class="field-box" id="fb-titulo">
+        <div class="field-text" id="ft-titulo">${p.titulo}</div>
+        <button class="copy-btn" onclick="doCopy('titulo',1,this)">COPIAR</button>
+      </div>
+      <div class="field-meta">
+        <span style="color:${tc};font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px">${tl} CARACTERES</span>
+        <div class="char-bar"><div class="char-fill" style="width:${tp}%;background:${tc}"></div></div>
+        <span style="color:var(--white-dim);font-family:'Barlow Condensed',sans-serif;font-size:11px">LÍMITE ML: 60</span>
+      </div>
+    </div>
 
-  <!-- PASO 2: TÍTULO -->
-  <div class="copy-section">
-    <div class="copy-section-label">
-      <span class="step-indicator">PASO 2</span>
-      TÍTULO PARA MERCADOLIBRE
+    <!-- PASO 2: DESCRIPCIÓN -->
+    <div class="field-block">
+      <div class="field-header">
+        <div class="field-step">2</div>
+        <div class="field-label">DESCRIPCIÓN</div>
+      </div>
+      <div class="field-box" id="fb-desc" style="padding-right:120px">
+        <pre class="field-text" id="ft-desc">${p.descripcion_ml}</pre>
+        <button class="copy-btn" style="top:16px;transform:none" onclick="doCopy('desc',2,this)">COPIAR</button>
+      </div>
     </div>
-    <div class="copy-block">
-      <p id="field-titulo">${p.titulo}</p>
-      <button class="copy-btn" onclick="copyField('titulo', this)">COPIAR</button>
-    </div>
-    <div class="char-count">
-      <span style="color:${tColor}">● ${tLen} caracteres</span>
-      <span style="color:var(--gray-text)"> / límite sugerido: 60 · ML acepta hasta 60 en el título principal</span>
-    </div>
-    <div class="ml-limit"><div class="ml-limit-bar" style="width:${tPct}%;background:${tColor}"></div></div>
-  </div>
 
-  <!-- PASO 3A: DESCRIPCIÓN -->
-  <div class="copy-section">
-    <div class="copy-section-label">
-      <span class="step-indicator">PASO 3A</span>
-      DESCRIPCIÓN (para pegar en ML)
+    <!-- PASO 3: FICHA TÉCNICA -->
+    <div class="field-block">
+      <div class="field-header">
+        <div class="field-step">3</div>
+        <div class="field-label">FICHA TÉCNICA</div>
+      </div>
+      <div class="field-box" id="fb-ficha" style="padding-right:120px">
+        <pre class="field-text" id="ft-ficha">${p.ficha_tecnica}</pre>
+        <button class="copy-btn" style="top:16px;transform:none" onclick="doCopy('ficha',3,this)">COPIAR</button>
+      </div>
     </div>
-    <div class="copy-block">
-      <pre id="field-descripcion">${p.descripcion_ml}</pre>
-      <button class="copy-btn" onclick="copyField('descripcion', this)">COPIAR</button>
-    </div>
-  </div>
 
-  <!-- PASO 3B: FICHA TÉCNICA -->
-  <div class="copy-section">
-    <div class="copy-section-label">
-      <span class="step-indicator">PASO 3B</span>
-      FICHA TÉCNICA
+    <!-- PASO 4: CÓDIGO OEM -->
+    <div class="field-block">
+      <div class="field-header">
+        <div class="field-step">4</div>
+        <div class="field-label">CÓDIGO OEM — pegalo en el campo "Número de Pieza"</div>
+      </div>
+      <div class="field-box" id="fb-oem">
+        <div class="field-text mono" id="ft-oem">${p.oem}</div>
+        <button class="copy-btn" onclick="doCopy('oem',4,this)">COPIAR</button>
+      </div>
     </div>
-    <div class="copy-block">
-      <pre id="field-ficha">${p.ficha_tecnica}</pre>
-      <button class="copy-btn" onclick="copyField('ficha', this)">COPIAR</button>
-    </div>
-  </div>
 
-  <!-- PASO 3C: CÓDIGO OEM -->
-  <div class="copy-section">
-    <div class="copy-section-label">
-      <span class="step-indicator">PASO 3C</span>
-      CÓDIGO OEM (para el campo "Código de Pieza")
+    <!-- PASO 6: COMPATIBILIDAD -->
+    <div class="field-block">
+      <div class="field-header">
+        <div class="field-step">6</div>
+        <div class="field-label">COMPATIBILIDAD — cargás manualmente en ML</div>
+      </div>
+      <div class="compat-box">
+        En MercadoLibre, en la sección <strong>"Compatibilidad"</strong>, buscá los modelos
+        que aparecen en el título del producto y marcalos.<br><br>
+        Ejemplo: este producto dice
+        ${extractModels(p.descripcion_corta).map(m => `<span class="highlight">${m}</span>`).join(' ')}
+        → buscalos en ML y seleccionalos.
+      </div>
     </div>
-    <div class="copy-block" style="padding:16px 70px 16px 16px">
-      <p id="field-oem" style="font-size:20px;font-family:Barlow Condensed,sans-serif;letter-spacing:3px;font-weight:700">${p.oem}</p>
-      <button class="copy-btn" onclick="copyField('oem', this)">COPIAR</button>
-    </div>
-  </div>
-
-  <!-- PASO 4: FOTOS -->
-  <div class="copy-section">
-    <div class="copy-section-label">
-      <span class="step-indicator">PASO 4</span>
-      FOTOS RIDEX (hacé clic para seleccionar)
-    </div>
-    <div class="photo-grid">${imagesHtml}</div>
-    ${hasImages ? '<p style="margin-top:8px;font-family:Barlow Condensed,sans-serif;font-size:12px;color:var(--gray-text);letter-spacing:1px">Seleccioná las fotos que van con el producto → subí las mismas a ML manualmente</p>' : ''}
-  </div>
-
-  <!-- PASO 5: COMPATIBILIDAD -->
-  <div class="copy-section">
-    <div class="copy-section-label">
-      <span class="step-indicator">PASO 5</span>
-      COMPATIBILIDAD (cargás manualmente en ML)
-    </div>
-    <div class="copy-block" style="border:2px dashed var(--gray-light)">
-      <p style="color:var(--gray-text);font-size:13px">
-        ↗ En MercadoLibre, en la sección <strong style="color:var(--white)">"Compatibilidad"</strong>, cargá los modelos que aparecen en el título del producto.<br><br>
-        Ejemplo: si el título dice <em>"Golf/Bora/Vento"</em>, buscá esos modelos en el buscador de ML y marcalos como compatibles.
-      </p>
-    </div>
-  </div>
-
-  <!-- BOTONES DE ACCIÓN -->
-  <div class="action-bar">
-    <button class="action-btn btn-copy-all" onclick="copyAll()">📋 COPIAR TODO</button>
-    <button class="action-btn btn-done" onclick="markDone(${p.id})">✓ MARCAR PUBLICADO</button>
-    <button class="action-btn btn-skip" onclick="nextProduct()">→ SIGUIENTE</button>
-  </div>
   `;
+
+  // Photos
+  renderPhotos(p);
 }
 
-// ── COPY FUNCTIONS ──
-function copyField(field, btn) {
-  const el = document.getElementById('field-' + field);
-  const text = el ? el.innerText : '';
-  navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = '✓ COPIADO';
-    btn.classList.add('copied');
-    showToast(`¡${field.toUpperCase()} COPIADO!`);
-    setTimeout(() => {
-      btn.textContent = 'COPIAR';
-      btn.classList.remove('copied');
-    }, 2000);
-  });
+function extractModels(desc) {
+  const clean = desc.replace(/^(Bomba De Agua|Pastillas De Freno (Delanteras |Traseras )?)/i, '').trim();
+  return clean.split(/[\/,]/).map(s => s.trim()).filter(Boolean).slice(0, 5);
 }
 
-function copyAll() {
-  const p = products.find(x => x.id === currentId);
-  if (!p) return;
-  const text = `TÍTULO:\n${p.titulo}\n\nDESCRIPCIÓN:\n${p.descripcion_ml}\n\nFICHA TÉCNICA:\n${p.ficha_tecnica}\n\nCÓDIGO OEM: ${p.oem}`;
-  navigator.clipboard.writeText(text).then(() => showToast('¡TODO COPIADO AL PORTAPAPELES!'));
+function renderPhotos(p) {
+  const grid = document.getElementById('photosGrid');
+  const imgs = p.imagenes_ridex || [];
+  document.getElementById('selCount').textContent = '0 seleccionadas';
+
+  if (!imgs.length) {
+    grid.innerHTML = `
+      <div class="no-photos-msg">
+        📷 Sin fotos Ridex todavía.<br>
+        Ejecutá el scraper:
+        <span class="cmd">python3 scraper/ridex_scraper.py</span>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = imgs.map((src, i) => `
+    <div class="photo-thumb" id="ph-${i}" onclick="togglePhoto(${i})">
+      <img src="${src}" alt="Foto ${i+1}" onerror="this.closest('.photo-thumb').style.display='none'">
+      <div class="photo-check">✓</div>
+    </div>`).join('');
 }
 
 function togglePhoto(i) {
-  const el = document.getElementById(`photo-${i}`);
-  el.classList.toggle('selected');
+  const el = document.getElementById(`ph-${i}`);
+  el.classList.toggle('sel');
+  const n = document.querySelectorAll('.photo-thumb.sel').length;
+  document.getElementById('selCount').textContent = n + ' seleccionada' + (n !== 1 ? 's' : '');
+  if (n > 0) advanceStep(5);
 }
 
-function markDone(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  p.publicado = true;
-  savePublished();
-  updateStats();
-  applyFilters();
-  showToast('✓ MARCADO COMO PUBLICADO');
-  // Auto-advance to next
-  setTimeout(() => nextProduct(), 800);
+/* ══════════════════════════════════════
+   COPY
+══════════════════════════════════════ */
+function doCopy(field, step, btn) {
+  const el = document.getElementById('ft-' + field);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    const fb = document.getElementById('fb-' + field);
+    btn.textContent = '✓ OK';
+    btn.classList.add('ok');
+    if (fb) { fb.classList.add('flash'); setTimeout(() => fb.classList.remove('flash'), 1000); }
+    showToast('¡COPIADO!');
+    setTimeout(() => { btn.textContent = 'COPIAR'; btn.classList.remove('ok'); }, 2000);
+    advanceStep(step);
+  });
+}
+
+function advanceStep(step) {
+  copiedSteps.add(step);
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById('ps' + i);
+    if (!el) continue;
+    el.classList.remove('active','done');
+    if (copiedSteps.has(i)) el.classList.add('done');
+  }
+  // Set next step as active
+  for (let i = 1; i <= 6; i++) {
+    if (!copiedSteps.has(i)) { document.getElementById('ps'+i)?.classList.add('active'); break; }
+  }
+}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function prevProduct() {
+  const idx = list.findIndex(x => x.id === curId);
+  if (idx > 0) { curId = list[idx - 1].id; copiedSteps.clear(); renderPublish(); }
+  else showToast('PRIMER PRODUCTO');
 }
 
 function nextProduct() {
-  const idx = filtered.findIndex(x => x.id === currentId);
-  const next = filtered[idx + 1];
-  if (next) selectProduct(next.id);
+  const idx = list.findIndex(x => x.id === curId);
+  if (idx < list.length - 1) { curId = list[idx + 1].id; copiedSteps.clear(); renderPublish(); }
   else showToast('¡FIN DE LA LISTA!');
 }
 
+function markDone() {
+  const p = all.find(x => x.id === curId);
+  if (!p) return;
+  p.publicado = true;
+  const saved = JSON.parse(localStorage.getItem('pub_state') || '{}');
+  saved[p.id] = true;
+  localStorage.setItem('pub_state', JSON.stringify(saved));
+  updateStats();
+  showToast('✓ MARCADO COMO PUBLICADO');
+  setTimeout(nextProduct, 700);
+}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2000);
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 1800);
 }
-
-// ── INIT ──
-loadProducts();
 </script>
 </body>
 </html>
