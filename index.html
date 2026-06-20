@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PANEL CRISTIAN — JUST PUBLISH IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --red: #e5202e;
+    --red-dark: #b81820;
+    --gray: #1a1a1a;
+    --gray-mid: #2a2a2a;
+    --gray-light: #3a3a3a;
+    --gray-text: #888;
+    --green: #00c853;
+    --yellow: #ffd600;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--red);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .swoosh {
+    font-size: 28px;
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+  }
+  .topbar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    flex: 1;
+  }
+  .topbar-stats {
+    display: flex;
+    gap: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .topbar-stat { text-align: center; }
+  .topbar-stat span { display: block; font-size: 20px; font-family: 'Bebas Neue', sans-serif; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--gray-mid);
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-left { flex: 1; min-width: 260px; }
+  .hero-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .hero-tagline .accent { color: var(--red); }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--gray-text);
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  .step-guide {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .step {
+    background: var(--gray);
+    border: 1px solid var(--gray-light);
+    border-radius: 6px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .step-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gray-text);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .step-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--gray-light);
+    font-size: 18px;
+    padding-top: 4px;
+  }
+
+  /* ── FILTERS ── */
+  .filters {
+    padding: 14px 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid var(--gray-mid);
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--gray-text);
+    margin-right: 4px;
+  }
+  .filter-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 4px;
+    border: 2px solid var(--gray-light);
+    background: transparent;
+    color: var(--gray-text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--white); color: var(--white); }
+  .filter-btn.active { background: var(--white); color: var(--black); border-color: var(--white); }
+  .filter-btn.active-red { background: var(--red); color: var(--white); border-color: var(--red); }
+  .search-box {
+    flex: 1;
+    min-width: 180px;
+    max-width: 300px;
+    padding: 8px 14px;
+    background: var(--gray);
+    border: 2px solid var(--gray-light);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    margin-left: auto;
+  }
+  .search-box:focus { outline: none; border-color: var(--red); }
+  .search-box::placeholder { color: var(--gray-text); }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: calc(100vh - 200px);
+  }
+
+  /* ── PRODUCT LIST ── */
+  .list-panel {
+    border-right: 1px solid var(--gray-mid);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-light) transparent;
+  }
+  .product-card {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--gray-mid);
+    cursor: pointer;
+    transition: background 0.1s;
+    position: relative;
+  }
+  .product-card:hover { background: var(--gray); }
+  .product-card.active { background: var(--gray-mid); border-left: 3px solid var(--red); }
+  .product-card.published { opacity: 0.45; }
+  .card-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 3px;
+  }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--white);
+  }
+  .card-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+    align-items: center;
+  }
+  .card-oem {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    color: var(--gray-text);
+    background: var(--gray-mid);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card-stock {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    margin-left: auto;
+  }
+  .card-stock.high { color: var(--green); }
+  .card-stock.mid { color: var(--yellow); }
+  .card-stock.low { color: var(--red); }
+  .card-pub-badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: var(--green);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: none;
+  }
+  .published .card-pub-badge { display: block; }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-light) transparent;
+    padding: 24px;
+  }
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 16px;
+    color: var(--gray-text);
+  }
+  .empty-state .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--gray-mid);
+  }
+  .empty-state p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Detail content */
+  .detail-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+  .detail-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .detail-title-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 34px);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .detail-oem-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--gray);
+    border: 1px solid var(--gray-light);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .detail-stock {
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+  }
+
+  /* Copy blocks */
+  .copy-section {
+    margin-bottom: 20px;
+  }
+  .copy-section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--gray-text);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-section-label .step-indicator {
+    background: var(--red);
+    color: var(--white);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .copy-block {
+    background: var(--gray);
+    border: 1px solid var(--gray-light);
+    border-radius: 6px;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .copy-block pre, .copy-block p {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #e0e0e0;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    z-index: 1;
+  }
+  .copy-btn:hover { background: var(--red-dark); transform: scale(1.05); }
+  .copy-btn.copied { background: var(--green); color: var(--black); }
+  .char-count {
+    margin-top: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gray-text);
+  }
+  .char-count .ok { color: var(--green); }
+  .char-count .warn { color: var(--yellow); }
+
+  /* Photo section */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .photo-item {
+    background: var(--gray);
+    border: 2px solid var(--gray-light);
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .photo-item:hover { border-color: var(--red); }
+  .photo-item img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .photo-item.selected { border-color: var(--green); }
+  .photo-select-check {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--green);
+    color: var(--black);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .photo-item.selected .photo-select-check { display: flex; }
+  .no-photo {
+    color: var(--gray-text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 20px;
+    background: var(--gray);
+    border: 1px dashed var(--gray-light);
+    border-radius: 6px;
+  }
+
+  /* Action bar */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-mid);
+    flex-wrap: wrap;
+  }
+  .action-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .action-btn:hover { transform: translateY(-2px); }
+  .btn-done { background: var(--green); color: var(--black); }
+  .btn-skip { background: var(--gray-light); color: var(--gray-text); }
+  .btn-copy-all { background: var(--red); color: var(--white); }
+
+  /* Char limit indicator */
+  .ml-limit {
+    height: 4px;
+    background: var(--gray-light);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .ml-limit-bar {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 3px; }
+
+  /* Notification toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green);
+    color: var(--black);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    z-index: 9999;
+    transition: transform 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; height: auto; }
+    .list-panel { max-height: 40vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="swoosh">✦</div>
+  <div class="topbar-title">PANEL CRISTIAN</div>
+  <div class="topbar-stats">
+    <div class="topbar-stat"><span id="stat-total">—</span>TOTAL</div>
+    <div class="topbar-stat"><span id="stat-pub">0</span>PUBLICADOS</div>
+    <div class="topbar-stat"><span id="stat-rest">—</span>QUEDAN</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tagline">JUST<br><span class="accent">PUBLISH</span><br>IT.</div>
+    <div class="hero-sub">Panel de publicación MercadoLibre · Volhotic</div>
+  </div>
+  <div class="step-guide">
+    <div class="step"><div class="step-num">1</div><div class="step-label">Elegí el<br>producto</div></div>
+    <div class="step-arrow">›</div>
+    <div class="step"><div class="step-num">2</div><div class="step-label">Copiá el<br>título</div></div>
+    <div class="step-arrow">›</div>
+    <div class="step"><div class="step-num">3</div><div class="step-label">Copiá la<br>descripción</div></div>
+    <div class="step-arrow">›</div>
+    <div class="step"><div class="step-num">4</div><div class="step-label">Elegí<br>la foto</div></div>
+    <div class="step-arrow">›</div>
+    <div class="step"><div class="step-num">5</div><div class="step-label">Publicá<br>en ML</div></div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <span class="filter-label">FILTRAR:</span>
+  <button class="filter-btn active" onclick="setFilter('todos')">Todos</button>
+  <button class="filter-btn" onclick="setFilter('Bomba de Agua')">💧 Bombas de Agua</button>
+  <button class="filter-btn" onclick="setFilter('Pastillas de Freno')">🛞 Pastillas de Freno</button>
+  <button class="filter-btn" onclick="setFilter('pendientes')">⏳ Sin publicar</button>
+  <button class="filter-btn active-red" onclick="setFilter('publicados')">✅ Publicados</button>
+  <input type="text" class="search-box" id="searchInput" placeholder="🔍 Buscar por código o modelo..." oninput="applyFilters()">
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- PRODUCT LIST -->
+  <div class="list-panel" id="listPanel"></div>
+
+  <!-- DETAIL -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="empty-state">
+      <div class="big-num">←</div>
+      <p>Elegí un producto para empezar</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">¡COPIADO!</div>
+
+<script>
+let products = [];
+let filtered = [];
+let currentFilter = 'todos';
+let currentId = null;
+
+// ── LOAD DATA ──
+async function loadProducts() {
+  try {
+    const r = await fetch('data/productos.json');
+    products = await r.json();
+    // Restore published state from localStorage
+    const saved = JSON.parse(localStorage.getItem('cristian_published') || '{}');
+    products.forEach(p => { if (saved[p.id]) p.publicado = true; });
+    applyFilters();
+    updateStats();
+  } catch(e) {
+    document.getElementById('listPanel').innerHTML = `
+      <div style="padding:20px;color:#e5202e;font-family:Barlow Condensed,sans-serif;letter-spacing:2px">
+        ⚠ ERROR AL CARGAR DATOS<br>
+        <small style="color:#888">Abrí este archivo desde un servidor local.<br>
+        Ejecutá: python3 -m http.server 8080<br>
+        Luego abrí: http://localhost:8080</small>
+      </div>`;
+  }
+}
+
+function savePublished() {
+  const saved = {};
+  products.forEach(p => { if (p.publicado) saved[p.id] = true; });
+  localStorage.setItem('cristian_published', JSON.stringify(saved));
+}
+
+function updateStats() {
+  const pub = products.filter(p => p.publicado).length;
+  document.getElementById('stat-total').textContent = products.length;
+  document.getElementById('stat-pub').textContent = pub;
+  document.getElementById('stat-rest').textContent = products.length - pub;
+}
+
+// ── FILTERS ──
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active', 'active-red');
+  });
+  event.target.classList.add(f === 'publicados' ? 'active-red' : 'active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  filtered = products.filter(p => {
+    const matchSearch = !q || p.titulo.toLowerCase().includes(q) || p.oem.toLowerCase().includes(q) || p.descripcion_corta.toLowerCase().includes(q);
+    const matchCat = currentFilter === 'todos' ? true
+      : currentFilter === 'pendientes' ? !p.publicado
+      : currentFilter === 'publicados' ? p.publicado
+      : p.categoria === currentFilter;
+    return matchSearch && matchCat;
+  });
+  renderList();
+}
+
+// ── RENDER LIST ──
+function renderList() {
+  const panel = document.getElementById('listPanel');
+  if (!filtered.length) {
+    panel.innerHTML = `<div style="padding:24px;text-align:center;color:var(--gray-text);font-family:Barlow Condensed,sans-serif;letter-spacing:1px">Sin resultados</div>`;
+    return;
+  }
+
+  panel.innerHTML = filtered.map(p => {
+    const stockClass = p.stock >= 100 ? 'high' : p.stock >= 20 ? 'mid' : 'low';
+    const activeClass = p.id === currentId ? 'active' : '';
+    const pubClass = p.publicado ? 'published' : '';
+    return `
+    <div class="product-card ${activeClass} ${pubClass}" onclick="selectProduct(${p.id})">
+      <div class="card-pub-badge">✓ PUBLICADO</div>
+      <div class="card-cat">${p.categoria}</div>
+      <div class="card-title">${shortenTitle(p.titulo)}</div>
+      <div class="card-meta">
+        <span class="card-oem">${p.oem}</span>
+        <span class="card-stock ${stockClass}" title="Stock">${p.stock}u</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function shortenTitle(t) {
+  const short = t.replace(' - Cod. ' + t.split(' - Cod. ')[1], '');
+  return short.length > 60 ? short.substring(0, 60) + '…' : short;
+}
+
+// ── SELECT PRODUCT ──
+function selectProduct(id) {
+  currentId = id;
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  // Update active in list
+  document.querySelectorAll('.product-card').forEach(el => el.classList.remove('active'));
+  const cards = document.querySelectorAll('.product-card');
+  const idx = filtered.findIndex(x => x.id === id);
+  if (cards[idx]) cards[idx].classList.add('active');
+
+  renderDetail(p);
+}
+
+// ── RENDER DETAIL ──
+function renderDetail(p) {
+  const mlLimit = 60;
+  const tLen = p.titulo.length;
+  const tPct = Math.min(100, (tLen / mlLimit) * 100);
+  const tColor = tLen <= mlLimit ? '#00c853' : '#e5202e';
+
+  const hasImages = p.imagenes_ridex && p.imagenes_ridex.length > 0;
+  const imagesHtml = hasImages
+    ? p.imagenes_ridex.map((src, i) => `
+        <div class="photo-item" id="photo-${i}" onclick="togglePhoto(${i})">
+          <img src="${src}" alt="Foto ${i+1}" onerror="this.parentElement.style.display='none'">
+          <div class="photo-select-check">✓</div>
+        </div>`).join('')
+    : `<div class="no-photo">
+        📷 Sin fotos cargadas todavía.<br><br>
+        Ejecutá el scraper para descargar<br>imágenes de Ridex desde autodoc.es
+       </div>`;
+
+  document.getElementById('detailPanel').innerHTML = `
+  <div class="detail-header">
+    <div class="detail-cat">● ${p.categoria}</div>
+    <div class="detail-title-text">${p.descripcion_corta}</div>
+    <span class="detail-oem-badge">OEM: ${p.oem}</span>
+    <span class="detail-stock ${p.stock >= 100 ? 'high' : p.stock >= 20 ? 'mid' : 'low'}" style="font-family:Bebas Neue;font-size:20px;margin-left:12px">${p.stock} UNIDADES</span>
+  </div>
+
+  <!-- PASO 2: TÍTULO -->
+  <div class="copy-section">
+    <div class="copy-section-label">
+      <span class="step-indicator">PASO 2</span>
+      TÍTULO PARA MERCADOLIBRE
+    </div>
+    <div class="copy-block">
+      <p id="field-titulo">${p.titulo}</p>
+      <button class="copy-btn" onclick="copyField('titulo', this)">COPIAR</button>
+    </div>
+    <div class="char-count">
+      <span style="color:${tColor}">● ${tLen} caracteres</span>
+      <span style="color:var(--gray-text)"> / límite sugerido: 60 · ML acepta hasta 60 en el título principal</span>
+    </div>
+    <div class="ml-limit"><div class="ml-limit-bar" style="width:${tPct}%;background:${tColor}"></div></div>
+  </div>
+
+  <!-- PASO 3A: DESCRIPCIÓN -->
+  <div class="copy-section">
+    <div class="copy-section-label">
+      <span class="step-indicator">PASO 3A</span>
+      DESCRIPCIÓN (para pegar en ML)
+    </div>
+    <div class="copy-block">
+      <pre id="field-descripcion">${p.descripcion_ml}</pre>
+      <button class="copy-btn" onclick="copyField('descripcion', this)">COPIAR</button>
+    </div>
+  </div>
+
+  <!-- PASO 3B: FICHA TÉCNICA -->
+  <div class="copy-section">
+    <div class="copy-section-label">
+      <span class="step-indicator">PASO 3B</span>
+      FICHA TÉCNICA
+    </div>
+    <div class="copy-block">
+      <pre id="field-ficha">${p.ficha_tecnica}</pre>
+      <button class="copy-btn" onclick="copyField('ficha', this)">COPIAR</button>
+    </div>
+  </div>
+
+  <!-- PASO 3C: CÓDIGO OEM -->
+  <div class="copy-section">
+    <div class="copy-section-label">
+      <span class="step-indicator">PASO 3C</span>
+      CÓDIGO OEM (para el campo "Código de Pieza")
+    </div>
+    <div class="copy-block" style="padding:16px 70px 16px 16px">
+      <p id="field-oem" style="font-size:20px;font-family:Barlow Condensed,sans-serif;letter-spacing:3px;font-weight:700">${p.oem}</p>
+      <button class="copy-btn" onclick="copyField('oem', this)">COPIAR</button>
+    </div>
+  </div>
+
+  <!-- PASO 4: FOTOS -->
+  <div class="copy-section">
+    <div class="copy-section-label">
+      <span class="step-indicator">PASO 4</span>
+      FOTOS RIDEX (hacé clic para seleccionar)
+    </div>
+    <div class="photo-grid">${imagesHtml}</div>
+    ${hasImages ? '<p style="margin-top:8px;font-family:Barlow Condensed,sans-serif;font-size:12px;color:var(--gray-text);letter-spacing:1px">Seleccioná las fotos que van con el producto → subí las mismas a ML manualmente</p>' : ''}
+  </div>
+
+  <!-- PASO 5: COMPATIBILIDAD -->
+  <div class="copy-section">
+    <div class="copy-section-label">
+      <span class="step-indicator">PASO 5</span>
+      COMPATIBILIDAD (cargás manualmente en ML)
+    </div>
+    <div class="copy-block" style="border:2px dashed var(--gray-light)">
+      <p style="color:var(--gray-text);font-size:13px">
+        ↗ En MercadoLibre, en la sección <strong style="color:var(--white)">"Compatibilidad"</strong>, cargá los modelos que aparecen en el título del producto.<br><br>
+        Ejemplo: si el título dice <em>"Golf/Bora/Vento"</em>, buscá esos modelos en el buscador de ML y marcalos como compatibles.
+      </p>
+    </div>
+  </div>
+
+  <!-- BOTONES DE ACCIÓN -->
+  <div class="action-bar">
+    <button class="action-btn btn-copy-all" onclick="copyAll()">📋 COPIAR TODO</button>
+    <button class="action-btn btn-done" onclick="markDone(${p.id})">✓ MARCAR PUBLICADO</button>
+    <button class="action-btn btn-skip" onclick="nextProduct()">→ SIGUIENTE</button>
+  </div>
+  `;
+}
+
+// ── COPY FUNCTIONS ──
+function copyField(field, btn) {
+  const el = document.getElementById('field-' + field);
+  const text = el ? el.innerText : '';
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ COPIADO';
+    btn.classList.add('copied');
+    showToast(`¡${field.toUpperCase()} COPIADO!`);
+    setTimeout(() => {
+      btn.textContent = 'COPIAR';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function copyAll() {
+  const p = products.find(x => x.id === currentId);
+  if (!p) return;
+  const text = `TÍTULO:\n${p.titulo}\n\nDESCRIPCIÓN:\n${p.descripcion_ml}\n\nFICHA TÉCNICA:\n${p.ficha_tecnica}\n\nCÓDIGO OEM: ${p.oem}`;
+  navigator.clipboard.writeText(text).then(() => showToast('¡TODO COPIADO AL PORTAPAPELES!'));
+}
+
+function togglePhoto(i) {
+  const el = document.getElementById(`photo-${i}`);
+  el.classList.toggle('selected');
+}
+
+function markDone(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  p.publicado = true;
+  savePublished();
+  updateStats();
+  applyFilters();
+  showToast('✓ MARCADO COMO PUBLICADO');
+  // Auto-advance to next
+  setTimeout(() => nextProduct(), 800);
+}
+
+function nextProduct() {
+  const idx = filtered.findIndex(x => x.id === currentId);
+  const next = filtered[idx + 1];
+  if (next) selectProduct(next.id);
+  else showToast('¡FIN DE LA LISTA!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── INIT ──
+loadProducts();
+</script>
+</body>
+</html>
